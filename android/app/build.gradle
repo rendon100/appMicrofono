@@ -1,0 +1,55 @@
+// build.gradle (app)
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+}
+
+def serverUrl = project.findProperty("SERVER_URL") ?: "http://192.168.200.233:5002"
+
+android {
+    compileSdk 34
+    namespace "com.babymonitor.app"
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    defaultConfig {
+        applicationId "com.babymonitor.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        // URL pública del servidor para que la app funcione sin configuración manual.
+        // Cambia este valor por tu backend desplegado.
+        buildConfigField "String", "DEFAULT_SERVER_URL", '"' + serverUrl + '"'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+
+    // WebSocket cliente (OkHttp)
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+
+    // Coroutines
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+}

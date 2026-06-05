@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Baby Monitor"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <!-- Aviso de privacidad claro y visible -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#FFF3CD"
+        android:padding="12dp"
+        android:text="⚠️ AVISO DE PRIVACIDAD\n\nEsta aplicación utilizará el micrófono de este dispositivo para transmitir audio en tiempo real a otro dispositivo.\n\nSolo debe instalarse y usarse con el conocimiento y consentimiento de todas las personas involucradas.\n\nEl uso sin consentimiento puede constituir una violación de la privacidad y ser ilegal."
+        android:textColor="#856404"
+        android:layout_marginBottom="24dp"/>
+
+    <CheckBox
+        android:id="@+id/checkConsent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Confirmo que tengo el consentimiento del propietario del dispositivo para usar esta aplicación."
+        android:layout_marginBottom="24dp"/>
+
+    <Button
+        android:id="@+id/btnAccept"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Aceptar y continuar"/>
+
+</LinearLayout>
